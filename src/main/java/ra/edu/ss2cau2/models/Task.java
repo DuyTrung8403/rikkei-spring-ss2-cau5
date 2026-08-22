@@ -10,9 +10,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Task {
-    private int id;
+    private Integer id;
     private String title;
     private String description;
     private String priority;
-    private int assignedTo;
+    private Integer assignedTo;
 }

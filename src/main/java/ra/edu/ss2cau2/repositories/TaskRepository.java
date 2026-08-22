@@ -2,6 +2,7 @@ package ra.edu.ss2cau2.repositories;
 
 import org.springframework.stereotype.Repository;
 import ra.edu.ss2cau2.models.Task;
+import ra.edu.ss2cau2.models.User;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,5 +25,9 @@ public class TaskRepository {
 
     public List<Task> findAll(){
         return tasks;
+    }
+
+    public void addTask(Task task) {
+        tasks.add(task);
     }
 }

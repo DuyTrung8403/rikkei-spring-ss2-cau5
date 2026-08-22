@@ -1,11 +1,9 @@
 package ra.edu.ss2cau2.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import ra.edu.ss2cau2.models.Task;
 import ra.edu.ss2cau2.services.TaskService;
 
@@ -35,5 +33,15 @@ public class TaskController {
                         task.getTitle().toLowerCase().contains(title.trim().toLowerCase()))
                 .toList();
         return ResponseEntity.ok(filteredTasks);
+    }
+
+    @PostMapping
+    public ResponseEntity<?> addTask(@RequestBody Task task) {
+        Task newTask = service.addTask(task);
+        if(newTask != null) {
+            return ResponseEntity.status(HttpStatus.CREATED).body(newTask);
+        }else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Không tìm thấy id người dùng");
+        }
     }
 }
