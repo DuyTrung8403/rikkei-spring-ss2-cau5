@@ -17,7 +17,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<User> findAllTasks(){
+    public List<User> findAllUsers(){
         return userRepository.findAll();
     }
 }
