@@ -23,11 +23,38 @@ public class TaskRepository {
             new Task(10, "Review code và Merge nhánh", "high", "todo", 1)
     ));
 
-    public List<Task> findAll(){
+    public List<Task> findAll() {
         return tasks;
     }
 
     public void addTask(Task task) {
         tasks.add(task);
+    }
+
+    public Task findById(Integer id) {
+        return tasks.stream().filter(task -> task.getId().equals(id)).findFirst().orElse(null);
+    }
+
+    public Task deleteById(Integer id) {
+        Task taskFound = findById(id);
+        if (taskFound != null) {
+            tasks.remove(taskFound);
+            return taskFound;
+        } else {
+            return null;
+        }
+    }
+
+    public Task save(Integer id, Task task) {
+        Task taskFound = findById(id);
+        if (taskFound != null) {
+            taskFound.setTitle(task.getTitle());
+            taskFound.setDescription(task.getDescription());
+            taskFound.setPriority(task.getPriority());
+            taskFound.setAssignedTo(task.getAssignedTo());
+            return task;
+        } else {
+            return null;
+        }
     }
 }

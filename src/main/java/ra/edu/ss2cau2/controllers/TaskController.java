@@ -44,4 +44,24 @@ public class TaskController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Không tìm thấy id người dùng");
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateTask(@PathVariable Integer id, @RequestBody Task task) {
+        Task updatedTask = service.updateTask(id, task);
+        if(updatedTask != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(updatedTask);
+        }else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Cập nhật không thành công do không tồn tại task");
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteTask(@PathVariable Integer id) {
+        Task deletedTask = service.deleteTask(id);
+        if (deletedTask != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(deletedTask);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Xóa không thành công do không tồn tại task");
+        }
+    }
 }
